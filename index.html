@@ -148,24 +148,19 @@ html, body {
 }
 .flow-arrow { color: var(--c-gold); font-size: 1.6em; font-weight: 300; flex-shrink: 0; }
 
-/* METHOD SCHEME */
-.method-scheme { display: flex; align-items: stretch; gap: 0; margin-top: 0.35em; }
-.method-step {
-    flex: 1; text-align: left; padding: 18px 12px;
-    border: 1px solid rgba(0,0,0,0.06); border-radius: 12px;
-    margin: 0 4px;
+/* FUNNEL — визуальная воронка метода */
+.funnel { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 0; }
+.funnel-step {
+    text-align: center; padding: 12px 28px;
+    background: rgba(0,0,0,0.025);
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 12px;
 }
-.method-step .ms-icon { font-size: 2em; line-height: 1; margin-bottom: 0.2em; }
-.method-step .ms-title {
-    font-size: 0.68em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 0.1em;
-}
-.method-step .ms-sub {
-    font-size: 0.48em; color: var(--c-soft); line-height: 1.4;
-}
-.method-arrow {
-    display: flex; align-items: center; padding: 0 2px;
-    color: var(--c-gold); font-size: 1.8em; font-weight: 300; flex-shrink: 0;
-}
+.funnel-step .fn-icon { font-size: 2.4em; line-height: 1; margin-bottom: 0.05em; }
+.funnel-step .fn-title { font-size: 0.82em; font-weight: 800; color: var(--c-navy); line-height: 1.15; }
+.funnel-step .fn-sub  { font-size: 0.46em; color: var(--c-soft); line-height: 1.3; margin-top: 0.15em; }
+.funnel-step.fn-accent { background: rgba(201,163,95,0.08); border-color: rgba(201,163,95,0.2); }
+.funnel-arrow { font-size: 1.5em; color: var(--c-gold); line-height: 1; padding: 1px 0; opacity: 0.6; }
 
 /* SOCIAL */
 .social-row { display: flex; gap: 28px; align-items: center; margin-top: 0.5em; flex-wrap: wrap; }
@@ -382,46 +377,57 @@ html, body {
   <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>07 · площадки</span></div>
 </section>
 
-<!-- 08 · СХЕМА МЕТОДА -->
+<!-- 08 · ВОРОНКА МЕТОДА -->
 <section>
   <div class="chrome-top"><span>МЕТОД · СХЕМА</span><span>08 / 24</span></div>
-  <span class="eyebrow">Весь метод — в одном кадре</span>
-  <h2>Как это работает</h2>
+  <span class="eyebrow">Весь метод — в одной картинке</span>
+  <h2>Как устроена Reels-машина</h2>
 
-  <div class="method-scheme mt-05">
-    <div class="method-step">
-      <div class="ms-icon">💎</div>
-      <div class="ms-title">Референсы-бриллианты</div>
-      <div class="ms-sub">Поиск на 5 языках<br>Только то, что уже взлетело в вашей нише</div>
+  <div class="funnel" style="align-items:stretch;margin-top:0.35em;">
+    <!-- Шаг 1 — самый широкий -->
+    <div class="funnel-step" style="max-width:100%;">
+      <span class="fn-icon">🌍</span>
+      <span class="fn-title">Триллионы рилсов со всего мира</span>
+      <div class="fn-sub">Поиск вирусных идей на 5 языках</div>
     </div>
-    <div class="method-arrow">→</div>
-    <div class="method-step">
-      <div class="ms-icon">✍️</div>
-      <div class="ms-title">3 варианта</div>
-      <div class="ms-sub">Три разных крючка<br>на каждый сценарий</div>
+    <div class="funnel-arrow">▼</div>
+    <!-- Шаг 2 -->
+    <div class="funnel-step" style="max-width:82%;margin:0 auto;">
+      <span class="fn-icon">💎</span>
+      <span class="fn-title">Референсы-бриллианты</span>
+      <div class="fn-sub">Только то, что уже взлетело в вашей нише</div>
     </div>
-    <div class="method-arrow">→</div>
-    <div class="method-step">
-      <div class="ms-icon">🧪</div>
-      <div class="ms-title">Trial Reels</div>
-      <div class="ms-sub">Тестируем на холодной<br>Смотрим цифры</div>
+    <div class="funnel-arrow">▼</div>
+    <!-- Шаг 3 -->
+    <div class="funnel-step" style="max-width:66%;margin:0 auto;">
+      <span class="fn-icon">✍️</span>
+      <span class="fn-title">3 разных крючка на каждый сценарий</span>
+      <div class="fn-sub">Три заголовка — тестируем что зайдёт</div>
     </div>
-    <div class="method-arrow">→</div>
-    <div class="method-step">
-      <div class="ms-icon">🏆</div>
-      <div class="ms-title">Лучший — в профиль</div>
-      <div class="ms-sub">Победитель<br>по охватам</div>
+    <div class="funnel-arrow">▼</div>
+    <!-- Шаг 4 — Trial Reels -->
+    <div class="funnel-step" style="max-width:52%;margin:0 auto;">
+      <span class="fn-icon">🧪</span>
+      <span class="fn-title">Trial Reels</span>
+      <div class="fn-sub">Тест на холодной аудитории. Только цифры.</div>
     </div>
-    <div class="method-arrow">→</div>
-    <div class="method-step">
-      <div class="ms-icon">📢</div>
-      <div class="ms-title">Все площадки</div>
-      <div class="ms-sub">Instagram · YouTube<br>TikTok · VK Клипы</div>
+    <div class="funnel-arrow">▼</div>
+    <!-- Шаг 5 — победитель: accent! -->
+    <div class="funnel-step fn-accent" style="max-width:44%;margin:0 auto;">
+      <span class="fn-icon">🏆</span>
+      <span class="fn-title">Победитель — в профиль</span>
+      <div class="fn-sub">Лучший сценарий по охватам и подпискам</div>
+    </div>
+    <div class="funnel-arrow">▼</div>
+    <!-- Шаг 6 — самый широкий, финал -->
+    <div class="funnel-step" style="max-width:86%;margin:0 auto;">
+      <span class="fn-icon">📢</span>
+      <span class="fn-title">Instagram · YouTube · TikTok · VK Клипы</span>
+      <div class="fn-sub">Одна съёмка — охваты множатся на все площадки</div>
     </div>
   </div>
 
-  <p style="margin-top:0.7em;font-family:var(--font-mono);font-size:0.42em;letter-spacing:0.15em;color:var(--c-gold-s);text-transform:uppercase;">Одна съёмка — площадки умножают охваты</p>
-  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>08 · схема метода</span></div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>08 · воронка метода</span></div>
 </section>
 
 <!-- 09 · DIVIDER — КЕЙСЫ -->
