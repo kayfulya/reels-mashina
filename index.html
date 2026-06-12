@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Reels-машина — Уля рилсуля</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --c-paper:  #f4f0e8;
+    --c-navy:   #1a1a2e;
+    --c-ink:    #2d2d3f;
+    --c-soft:   #6b6b7b;
+    --c-gold:   #c9a35f;
+    --c-gold-s: #b89055;
+    --c-line:   rgba(0,0,0,0.08);
+    --font-sans:  'Manrope', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-mono:  'IBM Plex Mono', monospace;
+}
+
+html, body {
+    background-color: var(--c-paper);
+    background-image:
+        linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    margin:0; padding:0;
+}
+
+.reveal {
+    font-family: var(--font-sans); font-weight: 500; font-size: 26px;
+    color: var(--c-ink);
+}
+.reveal section {
+    text-align: center; height: 100%; width: 100%;
+    padding: 64px 88px; box-sizing: border-box; position: relative; overflow: hidden;
+    background: transparent;
+}
+/* Левый край для контентных блоков (чтобы не центрировались) */
+.reveal section .block-list,
+.reveal section .case-ba,
+.reveal section .magnet-info,
+.reveal section .flow-row,
+.reveal section .method-scheme,
+.reveal section .social-row,
+.reveal section .stud-grid,
+.reveal section .profiles-screenshot,
+.reveal section .rev-grid-3,
+.reveal section .highlight-box { text-align: left; }
+
+.reveal h1 { font-family: var(--font-sans); font-weight: 900; font-size: 3.0em; color: var(--c-navy); letter-spacing: -0.02em; line-height: 1.06; margin: 0; }
+.reveal h2 { font-family: var(--font-sans); font-weight: 800; font-size: 1.9em; color: var(--c-navy); letter-spacing: -0.015em; line-height: 1.1; margin: 0; }
+.reveal strong { color: var(--c-navy); font-weight: 700; }
+
+/* CHROME */
+.chrome-top {
+    position: absolute; top: 24px; left: 88px; right: 88px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--c-soft); opacity: 0.55;
+    border-bottom: 1px solid var(--c-line); padding-bottom: 6px; z-index: 5;
+}
+.chrome-bot {
+    position: absolute; bottom: 18px; left: 88px; right: 88px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--c-soft); opacity: 0.4;
+    border-top: 1px solid var(--c-line); padding-top: 6px; z-index: 5;
+}
+
+/* EYEBROW */
+.eyebrow {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.44em;
+    font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--c-gold-s); border-top: 2px solid var(--c-gold);
+    padding-top: 0.55em; margin-bottom: 0.55em;
+}
+
+/* TITLE */
+.title-slide { display: flex; flex-direction: column; justify-content: center; }
+.title-slide h1 { font-size: 4.0em; line-height: 0.94; margin: 0.06em 0 0.3em 0; }
+.title-slide .subtitle {
+    font-family: var(--font-serif); font-style: italic; font-size: 1.05em;
+    color: var(--c-soft); max-width: 700px; line-height: 1.4; margin-bottom: 1.2em;
+}
+.title-slide .meta {
+    font-family: var(--font-mono); font-size: 0.42em; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--c-gold-s); font-weight: 600;
+    border-top: 2px solid var(--c-gold); padding-top: 0.6em; width: 280px;
+}
+
+/* DIVIDER */
+.section-divider {
+    background: var(--c-navy) !important;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 70px 96px !important;
+}
+.section-divider h1 {
+    color: var(--c-paper); font-size: 4.2em;
+    z-index: 2; position: relative; margin: 0.04em 0;
+}
+.section-divider .lede {
+    color: rgba(233,220,190,0.8); font-family: var(--font-serif); font-style: italic;
+    font-size: 1.15em; max-width: 640px; margin-top: 0.4em;
+    z-index: 2; position: relative; line-height: 1.35;
+}
+.section-divider .div-num {
+    position: absolute; top: 28px; right: 56px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.26em;
+    color: rgba(233,220,190,0.5); z-index: 2;
+}
+
+/* BLOCK LIST */
+.block-list { display: flex; flex-direction: column; gap: 0.55em; margin-top: 0.25em; }
+.block-item { display: flex; align-items: baseline; gap: 18px; }
+.block-item .bi-num {
+    font-family: var(--font-mono); font-size: 0.7em; font-weight: 600;
+    color: var(--c-gold-s); min-width: 32px; line-height: 1; opacity: 0.8;
+}
+.block-item .bi-text { font-size: 0.92em; color: var(--c-ink); line-height: 1.4; }
+.block-item .bi-text .bi-sub { font-size: 0.8em; color: var(--c-soft); margin-top: 0.1em; line-height: 1.4; }
+
+/* FLOW */
+.flow-row { display: flex; align-items: center; gap: 0; margin-top: 0.4em; }
+.flow-step {
+    flex: 1; text-align: center; padding: 20px 10px;
+}
+.flow-step .fs-num {
+    font-family: var(--font-serif); font-style: italic; font-size: 3em;
+    color: var(--c-gold); line-height: 1; margin-bottom: 0.15em;
+}
+.flow-step .fs-icon {
+    font-size: 2em; line-height: 1; margin-bottom: 0.2em;
+}
+.flow-step .fs-title {
+    font-size: 0.75em; font-weight: 800; color: var(--c-navy); line-height: 1.2;
+}
+.flow-step .fs-sub {
+    font-size: 0.52em; color: var(--c-soft); line-height: 1.35; margin-top: 0.2em;
+}
+.flow-arrow { color: var(--c-gold); font-size: 1.6em; font-weight: 300; flex-shrink: 0; }
+
+/* METHOD SCHEME */
+.method-scheme { display: flex; align-items: stretch; gap: 0; margin-top: 0.35em; }
+.method-step {
+    flex: 1; text-align: center; padding: 18px 12px;
+    border: 1px solid rgba(0,0,0,0.06); border-radius: 12px;
+    margin: 0 4px;
+}
+.method-step .ms-icon { font-size: 2em; line-height: 1; margin-bottom: 0.2em; }
+.method-step .ms-title {
+    font-size: 0.68em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 0.1em;
+}
+.method-step .ms-sub {
+    font-size: 0.48em; color: var(--c-soft); line-height: 1.4;
+}
+.method-arrow {
+    display: flex; align-items: center; padding: 0 2px;
+    color: var(--c-gold); font-size: 1.8em; font-weight: 300; flex-shrink: 0;
+}
+
+/* SOCIAL */
+.social-row { display: flex; gap: 28px; align-items: center; margin-top: 0.5em; flex-wrap: wrap; }
+.social-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.03); border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.6em; font-weight: 700; color: var(--c-navy);
+}
+.social-badge svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* CASE — before/after */
+.case-ba { display: flex; gap: 56px; align-items: flex-start; }
+.case-ba .ba-images { display: flex; gap: 16px; flex-shrink: 0; }
+.case-ba .ba-images .ba-img-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.case-ba .ba-images img {
+    width: 155px; height: 330px; object-fit: cover; object-position: top;
+    border-radius: 8px;
+}
+.case-ba .ba-images .ba-label {
+    font-family: var(--font-mono); font-size: 0.38em; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--c-gold-s);
+}
+.case-ba .ba-info { flex: 1; min-width: 0; }
+.case-ba .ba-info .case-name { font-size: 1.4em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 0.08em; }
+.case-ba .ba-info .case-niche { font-family: var(--font-mono); font-size: 0.44em; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-gold-s); margin-bottom: 0.55em; }
+.case-ba .ba-info .case-metric { margin-bottom: 0.4em; }
+.case-ba .ba-info .case-metric .big { font-size: 2.4em; font-weight: 900; color: var(--c-navy); line-height: 1.0; }
+.case-ba .ba-info .case-metric .tag { font-family: var(--font-mono); font-size: 0.38em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-gold-s); margin-bottom: 0.06em; }
+.case-ba .ba-info .case-metric .sub { font-size: 0.64em; color: var(--c-soft); line-height: 1.4; margin-top: 0.1em; }
+
+.highlight-box {
+    background: var(--c-navy); color: var(--c-paper);
+    border-radius: 10px; padding: 14px 20px; margin-top: 0.55em;
+    font-size: 0.7em; line-height: 1.4; max-width: 440px;
+}
+.highlight-box strong { color: var(--c-gold); }
+
+/* MAGNET — side by side */
+.magnet-row { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 56px; }
+.magnet-media-col { display: flex; gap: 14px; flex-shrink: 0; align-items: flex-start; }
+.magnet-media-col img, .magnet-media-col video {
+    width: auto; height: 420px; object-fit: contain;
+    border-radius: 10px; background: rgba(0,0,0,0.02);
+}
+.magnet-info { flex: 1; min-width: 0; }
+.magnet-info .mag-num { font-size: 4.8em; font-weight: 900; color: var(--c-navy); line-height: 0.92; }
+.magnet-info .mag-sub { font-size: 0.9em; color: var(--c-soft); margin-top: 0.12em; line-height: 1.3; }
+.magnet-info .mag-name { font-family: var(--font-mono); font-size: 0.4em; letter-spacing: 0.15em; text-transform: uppercase; color: var(--c-gold-s); margin-top: 0.45em; }
+.magnet-info .mag-link { display: inline-block; font-family: var(--font-mono); font-size: 0.4em; color: var(--c-gold-s); margin-top: 0.5em; word-break: break-all; }
+
+/* STUDENTS GRID */
+.stud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 0.2em; }
+.stud-grid img { width: 100%; height: 260px; object-fit: cover; object-position: top; border-radius: 6px; }
+
+/* STUDENT PROFILES SCREENSHOT */
+.profiles-screenshot { display: flex; justify-content: center; }
+.profiles-screenshot img { width: 100%; height: 540px; object-fit: contain; border-radius: 12px; }
+
+/* REVIEW CARDS — мелкий шрифт чтобы влезло 12 на слайд */
+.rev-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 0em; }
+.rev-card {
+    background: rgba(0,0,0,0.02); border-radius: 10px; padding: 10px 14px;
+}
+.rev-card .rev-quote {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 0.48em; color: var(--c-ink); line-height: 1.3; margin-bottom: 0.25em;
+}
+.rev-card .rev-quote .rev-high { color: var(--c-navy); font-weight: 600; font-style: normal; }
+.rev-card .rev-author {
+    font-family: var(--font-mono); font-size: 0.32em; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-gold-s);
+    border-top: 1px solid rgba(0,0,0,0.06); padding-top: 0.4em;
+}
+.rev-card .rev-author .rev-inst { color: var(--c-gold); }
+
+/* PRICE */
+.price-slide { display: flex; flex-direction: column; justify-content: center; }
+.price-num { font-size: 4.8em; font-weight: 900; color: var(--c-navy); line-height: 0.94; margin: 0.1em 0; }
+.price-desc { font-size: 0.9em; color: var(--c-soft); line-height: 1.5; max-width: 620px; }
+
+/* FINAL */
+.final-slide { display: flex; flex-direction: column; justify-content: center; }
+.final-slide h1 { font-size: 2.4em; line-height: 1.1; margin-bottom: 0.3em; }
+.final-slide .fin-tag { font-family: var(--font-serif); font-style: italic; font-size: 0.9em; color: var(--c-soft); max-width: 540px; line-height: 1.4; margin-bottom: 1em; }
+.tg-link { display: inline-flex; align-items: center; gap: 9px; background: var(--c-navy); color: var(--c-paper); font-family: var(--font-mono); font-size: 0.5em; letter-spacing: 0.04em; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+
+.reveal .progress { color: var(--c-gold); height: 3px; }
+.reveal .controls { color: var(--c-navy); opacity: 0.3; }
+.reveal .slide-number { background: transparent; color: var(--c-soft); font-family: var(--font-mono); font-size: 12px; }
+
+.mt-05 { margin-top: 0.5em; }
+.max-w-680 { max-width: 680px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ================================================================
+ФОТО-МАППИНГ (зафиксирован 11.06.2026, менять только с командой Ули):
+  Ольга ДО          = images/IMG_9758 2.JPG
+  Ольга ПОСЛЕ       = images/IMG_9759 2.JPG
+  Лина ДО           = images/IMG_9756 2.JPG
+  Лина ПОСЛЕ        = images/IMG_9757 2.JPG
+  Рилс 60К          = images/IMG_9835.PNG + images/IMG_9839.PNG (Лина)
+  Рилс 17К          = images/-2406241177429332825.MP4 (Ольга)
+  Профили студенток = images/student-profiles.png
+  Студентки (новые) = images/students/IMG_9842..9862.jpg (18 шт)
+================================================================ -->
+
+<!-- 01 · TITLE -->
+<section class="title-slide">
+  <div class="chrome-top"><span>COMMERCIAL PROPOSAL</span><span>рилсуля · июнь 2026</span></div>
+  <span class="eyebrow">Предложение по сотрудничеству</span>
+  <h1>Reels-машина</h1>
+  <p class="subtitle">Нахожу вирусные истории на 5 языках. Адаптирую под ваш голос. Тестирую каждый ролик с тремя разными заголовками. Лучшее — в профиль и на все площадки.</p>
+  <div class="meta">Уля · рилсуля</div>
+</section>
+
+<!-- 02 · КТО Я -->
+<section>
+  <div class="chrome-top"><span>КТО Я</span><span>02 / 24</span></div>
+  <span class="eyebrow">Обо мне</span>
+  <h2>Уля · рилсуля</h2>
+  <div class="block-list mt-05 max-w-680">
+    <div class="block-item"><div class="bi-num">01</div><div class="bi-text">4 года пишу сценарии рилс</div></div>
+    <div class="block-item"><div class="bi-num">02</div><div class="bi-text">Режиссура театра кукол, актёрское РГИСИ</div></div>
+    <div class="block-item"><div class="bi-num">03</div><div class="bi-text">2 года веду Reels-клуб: 30–60 студентов каждый месяц</div></div>
+    <div class="block-item"><div class="bi-num">04</div><div class="bi-text">Большинство начинали с полного нуля</div></div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>02 · уля</span></div>
+</section>
+
+<!-- 03 · РАЗБОР -->
+<section>
+  <div class="chrome-top"><span>РАЗБОР</span><span>03 / 24</span></div>
+  <span class="eyebrow">Перед стартом</span>
+  <h2>Сначала — разбор</h2>
+  <div class="block-list mt-05 max-w-680">
+    <div class="block-item"><div class="bi-num">01</div><div class="bi-text">Изучаю все ваши соцсети: Instagram, YouTube, Telegram, VK, сайт</div></div>
+    <div class="block-item"><div class="bi-num">02</div><div class="bi-text">Смотрю что уже работает, какими словами вы говорите</div></div>
+    <div class="block-item"><div class="bi-num">03</div><div class="bi-text">Адаптирую идеи под ваш голос. Ваш лексикон, ваши обороты.</div></div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>03 · разбор</span></div>
+</section>
+
+<!-- 04 · DIVIDER — МЕТОД -->
+<section class="section-divider">
+  <span class="div-num">МЕТОД</span>
+  <h1>Метод</h1>
+  <p class="lede">Главная проблема рилс — тыкать пальцем в небо и надеяться на удачу. Мне такой подход не нравится.</p>
+</section>
+
+<!-- 05 · ШАГ 1 — ИДЕИ -->
+<section>
+  <div class="chrome-top"><span>МЕТОД · 1/3</span><span>05 / 24</span></div>
+  <span class="eyebrow">Проблема №1</span>
+  <h2>Откуда брать идеи</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.9em;margin-top:0.2em;">Я не гадаю и не фантазирую. Беру проверенные гипотезы и реальную статистику.</p>
+  <div class="flow-row">
+    <div class="flow-step"><div class="fs-icon">🌍</div><div class="fs-title">Триллионы рилсов<br>по всему миру</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🔍</div><div class="fs-title">Поиск на 5 языках</div><div class="fs-sub">YouTube, VK, Facebook, Instagram</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">💎</div><div class="fs-title">Референсы-бриллианты</div><div class="fs-sub">Только то, что уже взлетело<br>в вашей нише</div></div>
+  </div>
+  <p style="margin-top:0.6em;font-size:0.7em;color:var(--c-soft);">Использую только рабочие форматы: которые продают и приносят заявки. Не просмотры ради просмотров — подписчики и клиенты.</p>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>05 · поиск идей</span></div>
+</section>
+
+<!-- 06 · ШАГ 2 — ЗАХВАТ -->
+<section>
+  <div class="chrome-top"><span>МЕТОД · 2/3</span><span>06 / 24</span></div>
+  <span class="eyebrow">Проблема №2</span>
+  <h2>Захват внимания</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.9em;margin-top:0.2em;">Плохое вступление — ролик обречён.</p>
+  <div class="flow-row">
+    <div class="flow-step"><div class="fs-icon">✍️</div><div class="fs-title">3 разных крючка</div><div class="fs-sub">Три заголовка<br>на каждый сценарий</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🧪</div><div class="fs-title">Trial Reels</div><div class="fs-sub">Тестируем на холодной<br>Смотрим цифры</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🏆</div><div class="fs-title">Победитель — в профиль</div><div class="fs-sub">Лучший сценарий<br>по охватам</div></div>
+  </div>
+  <p style="margin-top:0.7em;font-family:var(--font-mono);font-size:0.42em;letter-spacing:0.15em;color:var(--c-gold-s);text-transform:uppercase;">Подстраховка на каждом этапе. Не гадаем — делаем.</p>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>06 · захват</span></div>
+</section>
+
+<!-- 07 · ШАГ 3 — ВСЕ ПЛОЩАДКИ -->
+<section>
+  <div class="chrome-top"><span>МЕТОД · 3/3</span><span>07 / 24</span></div>
+  <span class="eyebrow">Проблема №3</span>
+  <h2>Максимум охватов</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.9em;margin-top:0.2em;">Выжимаем максимум: публикуем на все площадки.</p>
+  <div class="social-row">
+    <div class="social-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </div>
+    <div class="social-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      YouTube
+    </div>
+    <div class="social-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.31 0 .62.01.93.02.6.03 1.2.07 1.8.13 1.72.18 3.06.57 4.07 1.58.99 1 1.38 2.33 1.56 4.03.08.73.12 1.47.13 2.2.01.8 0 1.6-.01 2.4-.01.27-.02.54-.03.81-.03.6-.07 1.2-.13 1.8-.23 2.02-.73 3.48-2.24 3.99-.58.2-1.2.3-1.88.32-.87.02-1.73.02-2.6 0-.63-.02-1.26-.06-1.89-.14-1.8-.24-3.18-.89-3.96-2.25-.44-.78-.62-1.65-.68-2.58-.05-.84-.04-1.69-.03-2.53.01-.84.05-1.68.16-2.52.2-1.66.82-2.86 2.1-3.54.77-.42 1.63-.62 2.53-.67.66-.03 1.33-.04 2-.04zm-4.94 0c1.31-.02 2.62-.01 3.92-.02.25 0 .48.03.72.05v14.35H8.73v-2.64H6.09V9.12H3.72V6.78h3.85c.03-2.19.04-4.44.01-6.66-.01-.04-.01-.07.01-.1h.01z"/></svg>
+      TikTok
+    </div>
+    <div class="social-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.69 18.5c-4.03 0-6.48-2.76-6.58-7.36h2.07c.07 3.37 1.55 4.8 2.73 5.09v-5.09h1.95v2.9c1.16-.12 2.39-1.45 2.8-2.9h1.96c-.52 2.97-2.33 4.62-4.56 4.62h-.06c.22.35 1.6 1.54 3.96 1.54v1.72c-.61 0-3.05-.15-4.27-2.52z"/></svg>
+      VK Клипы
+    </div>
+  </div>
+  <p style="margin-top:0.8em;font-size:0.7em;color:var(--c-soft);">Один сценарий — одна съёмка — четыре площадки.<br>Охваты умножаются, трудозатраты — нет.</p>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>07 · площадки</span></div>
+</section>
+
+<!-- 08 · СХЕМА МЕТОДА -->
+<section>
+  <div class="chrome-top"><span>МЕТОД · СХЕМА</span><span>08 / 24</span></div>
+  <span class="eyebrow">Весь метод — в одном кадре</span>
+  <h2>Как это работает</h2>
+
+  <div class="method-scheme mt-05">
+    <div class="method-step">
+      <div class="ms-icon">💎</div>
+      <div class="ms-title">Референсы-бриллианты</div>
+      <div class="ms-sub">Поиск на 5 языках<br>Только то, что уже взлетело в вашей нише</div>
+    </div>
+    <div class="method-arrow">→</div>
+    <div class="method-step">
+      <div class="ms-icon">✍️</div>
+      <div class="ms-title">3 варианта</div>
+      <div class="ms-sub">Три разных крючка<br>на каждый сценарий</div>
+    </div>
+    <div class="method-arrow">→</div>
+    <div class="method-step">
+      <div class="ms-icon">🧪</div>
+      <div class="ms-title">Trial Reels</div>
+      <div class="ms-sub">Тестируем на холодной<br>Смотрим цифры</div>
+    </div>
+    <div class="method-arrow">→</div>
+    <div class="method-step">
+      <div class="ms-icon">🏆</div>
+      <div class="ms-title">Лучший — в профиль</div>
+      <div class="ms-sub">Победитель<br>по охватам</div>
+    </div>
+    <div class="method-arrow">→</div>
+    <div class="method-step">
+      <div class="ms-icon">📢</div>
+      <div class="ms-title">Все площадки</div>
+      <div class="ms-sub">Instagram · YouTube<br>TikTok · VK Клипы</div>
+    </div>
+  </div>
+
+  <p style="margin-top:0.7em;font-family:var(--font-mono);font-size:0.42em;letter-spacing:0.15em;color:var(--c-gold-s);text-transform:uppercase;">Одна съёмка — площадки умножают охваты</p>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>08 · схема метода</span></div>
+</section>
+
+<!-- 09 · DIVIDER — КЕЙСЫ -->
+<section class="section-divider">
+  <span class="div-num">КЕЙСЫ</span>
+  <h1>Кейсы</h1>
+  <p class="lede">Блоги, которые я раскачала. Цифры, а не слова.</p>
+</section>
+
+<!-- 10 · ОЛЬГА ДО/ПОСЛЕ -->
+<section>
+  <div class="chrome-top"><span>КЕЙС 01</span><span>10 / 24</span></div>
+  <div class="case-ba">
+    <div class="ba-images">
+      <div class="ba-img-wrap"><img src="images/IMG_9758 2.JPG" alt="Ольга — до"><div class="ba-label">До</div></div>
+      <div class="ba-img-wrap"><img src="images/IMG_9759 2.JPG" alt="Ольга — после"><div class="ba-label">После</div></div>
+    </div>
+    <div class="ba-info">
+      <div class="case-name">Ольга Тарасова-Сурдина</div>
+      <div class="case-niche">Налоговый консультант · @tarasova_surdina</div>
+      <div class="case-metric"><div class="tag">Рост аккаунта</div><div class="big">1 500 → 57 000</div><div class="sub">подписчиков</div></div>
+      <div class="highlight-box">Кейс в очень узкой нише — <strong>бухгалтерия</strong>.<br>60К качественных подписчиков.<br>Предпринимателей и владельцев бизнеса.</div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>10 · ольга</span></div>
+</section>
+
+<!-- 11 · ЛИНА ДО/ПОСЛЕ -->
+<section>
+  <div class="chrome-top"><span>КЕЙС 02</span><span>11 / 24</span></div>
+  <div class="case-ba">
+    <div class="ba-images">
+      <div class="ba-img-wrap"><img src="images/IMG_9756 2.JPG" alt="Лина — до"><div class="ba-label">До</div></div>
+      <div class="ba-img-wrap"><img src="images/IMG_9757 2.JPG" alt="Лина — после"><div class="ba-label">После</div></div>
+    </div>
+    <div class="ba-info">
+      <div class="case-name">Лина</div>
+      <div class="case-niche">Эзотерика · @lina.returntolife</div>
+      <div class="case-metric"><div class="tag">Рост аккаунта</div><div class="big">17 000 → 127 000</div><div class="sub">подписчиков</div></div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>11 · лина</span></div>
+</section>
+
+<!-- 12 · РИЛС-МАГНИТ 60К — ЛИНА -->
+<section>
+  <div class="chrome-top"><span>РИЛС-МАГНИТ</span><span>12 / 24</span></div>
+  <div class="magnet-row">
+    <div class="magnet-media-col"><img src="images/IMG_9835.PNG" alt="60K кадр 1"><img src="images/IMG_9839.PNG" alt="60K кадр 2"></div>
+    <div class="magnet-info">
+      <div class="mag-num">60 000</div>
+      <div class="mag-sub">подписчиков с одного ролика</div>
+      <div class="mag-name">Лина · @lina.returntolife</div>
+      <a class="mag-link" href="https://www.instagram.com/reel/C_5sKWJifN5/" target="_blank">instagram.com/reel/C_5sKWJifN5</a>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>12 · рилс 60К</span></div>
+</section>
+
+<!-- 13 · РИЛС-МАГНИТ 17К — ОЛЬГА -->
+<section>
+  <div class="chrome-top"><span>РИЛС-МАГНИТ</span><span>13 / 24</span></div>
+  <div class="magnet-row">
+    <div class="magnet-media-col"><video src="images/-2406241177429332825.MP4" controls playsinline></video></div>
+    <div class="magnet-info">
+      <div class="mag-num">17 000</div>
+      <div class="mag-sub">подписчиков с одного ролика</div>
+      <div class="mag-name">Ольга · @tarasova_surdina</div>
+      <a class="mag-link" href="https://www.instagram.com/reel/Cw5euYvso4R/" target="_blank">instagram.com/reel/Cw5euYvso4R</a>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>13 · рилс 17К</span></div>
+</section>
+
+<!-- 14 · ПРОФИЛИ СТУДЕНТОК -->
+<section>
+  <div class="chrome-top"><span>СТУДЕНТЫ</span><span>14 / 24</span></div>
+  <span class="eyebrow">Reels-клуб</span>
+  <h2>Мои студентки</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.75em;margin-top:0.1em;">Большинство начинали с нуля.</p>
+  <div class="profiles-screenshot"><img src="images/student-profiles.png" alt="Профили студенток"></div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>14 · профили студенток</span></div>
+</section>
+
+<!-- 15 · СТУДЕНТКИ — ГРУППА 1/3 -->
+<section>
+  <div class="chrome-top"><span>СТУДЕНТЫ</span><span>15 / 24</span></div>
+  <span class="eyebrow">Reels-клуб</span>
+  <h2>Мои студентки</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.75em;margin-top:0.1em;">Большинство начинали с нуля.</p>
+  <div class="stud-grid">
+    <img src="images/students/IMG_9842.jpg" alt=""><img src="images/students/IMG_9843.jpg" alt="">
+    <img src="images/students/IMG_9844.jpg" alt=""><img src="images/students/IMG_9845.jpg" alt="">
+    <img src="images/students/IMG_9846.jpg" alt=""><img src="images/students/IMG_9847.jpg" alt="">
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>15 · студентки</span></div>
+</section>
+
+<!-- 16 · СТУДЕНТКИ — ГРУППА 2/3 -->
+<section>
+  <div class="chrome-top"><span>СТУДЕНТЫ</span><span>16 / 24</span></div>
+  <span class="eyebrow">Reels-клуб</span>
+  <h2>Мои студентки</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.75em;margin-top:0.1em;">Большинство начинали с нуля.</p>
+  <div class="stud-grid">
+    <img src="images/students/IMG_9848.jpg" alt=""><img src="images/students/IMG_9849.jpg" alt="">
+    <img src="images/students/IMG_9850.jpg" alt=""><img src="images/students/IMG_9851.jpg" alt="">
+    <img src="images/students/IMG_9853.jpg" alt=""><img src="images/students/IMG_9854.jpg" alt="">
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>16 · студентки</span></div>
+</section>
+
+<!-- 17 · СТУДЕНТКИ — ГРУППА 3/3 -->
+<section>
+  <div class="chrome-top"><span>СТУДЕНТЫ</span><span>17 / 24</span></div>
+  <span class="eyebrow">Reels-клуб</span>
+  <h2>Мои студентки</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.75em;margin-top:0.1em;">Большинство начинали с нуля.</p>
+  <div class="stud-grid">
+    <img src="images/students/IMG_9855.jpg" alt=""><img src="images/students/IMG_9857.jpg" alt="">
+    <img src="images/students/IMG_9858.jpg" alt=""><img src="images/students/IMG_9859.jpg" alt="">
+    <img src="images/students/IMG_9861.jpg" alt=""><img src="images/students/IMG_9862.jpg" alt="">
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>17 · студентки</span></div>
+</section>
+
+<!-- 18 · ОТЗЫВЫ 1/3 — 12 шт -->
+<section>
+  <div class="chrome-top"><span>ОТЗЫВЫ</span><span>18 / 24</span></div>
+  <span class="eyebrow">Что говорят клиенты</span>
+  <h2>Отзывы ①</h2>
+  <div class="rev-grid-3">
+    <div class="rev-card">
+      <div class="rev-quote">«Пришла <span class="rev-high">1 000 подписчиков</span> с ангела! <span class="rev-high">170 тысяч просмотров!</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Доброе утро! Второе видео пошло вверх по органике. Рилз набирали 3 500–3 800, сейчас за сутки <span class="rev-high">11 900</span>. Я пришла за вдохновением, а получила гораздо больше. Это кайф, когда люди в блог идут, а ты за это НЕ платишь🥰»</div>
+      <div class="rev-author">Таня • Маркетинг</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«До клуба было 15,7 тысяч подписчиков, сегодня вот на <span class="rev-high">новую тыщу вышла</span>! 80–85% людей пришли с рилсов. Спасибо, Наташа и Уля 🧡»</div>
+      <div class="rev-author">Daria</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Уля, у нас же ролик про судьбу летит. За <span class="rev-high">4 суток 340 тысяч</span> просмотров. Угадай сколько подписалось.»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«За вчера пришло <span class="rev-high">1 800 человек</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Какая-то <span class="rev-high">дикая конверсия</span> в подписку, но мы проверяем — это не боты»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«А еще мы <span class="rev-high">органически растём</span> в TikTok и YouTube. Последние твои ролики неплохо набирают!»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Уля! У нас первый за всё время существования блога ролик достиг <span class="rev-high">МИЛЛИОНА!!!</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Как ты и говорила, ролик достиг <span class="rev-high">10 миллионов просмотров</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Рил по улиной идее принёс <span class="rev-high">193K просмотров</span> и <span class="rev-high">2 241 подписку</span>»</div>
+      <div class="rev-author">Anastasiia</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Каждый раз <span class="rev-high">конспектировала</span> твои ответы. Надеюсь, уляжется и даст результат! ❤️‍🔥»</div>
+      <div class="rev-author">Кети Сапович</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«А <span class="rev-high">рука-робот</span> в TikTok больше <span class="rev-high">300 тысяч</span> тоже»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>18 · отзывы 1/3</span></div>
+</section>
+
+<!-- 19 · ОТЗЫВЫ 2/3 — 12 шт -->
+<section>
+  <div class="chrome-top"><span>ОТЗЫВЫ</span><span>19 / 24</span></div>
+  <span class="eyebrow">Что говорят клиенты</span>
+  <h2>Отзывы ②</h2>
+  <div class="rev-grid-3">
+    <div class="rev-card">
+      <div class="rev-quote">«Ролик с самолётом стал нашим <span class="rev-high">новым миллионником!</span> Подписок не густо, но сам факт!»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Ролик про месяц рождения за сутки принёс <span class="rev-high">400 подписок</span>. УЛЯ, ТЫ ГЕНИАЛЬНА!»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Тот ролик дал уже <span class="rev-high">22 тысячи подписок</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«В TikTok <span class="rev-high">170 тысяч</span> за сутки ролик этот набрал»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«За месяц <span class="rev-high">больше чем за год</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«В сторисах охваты поднялись до <span class="rev-high">2 тысяч</span>. Если выкладываю 1 сторис, то до <span class="rev-high">4 тысяч</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«У меня сегодня <span class="rev-high">70 тысяч</span> в инсте!!!»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Вы какой-то просто <span class="rev-high">невероятно светлый</span> и поддерживающий человек даже по голосовым сообщениям»</div>
+      <div class="rev-author">Аня Захарова <span class="rev-inst">@zakharova_anya</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Ура!!! Бабуля с деменцией набрала <span class="rev-high">МИЛЛИОН!!!</span> У нас это <span class="rev-high">четвёртый!!!</span>»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Собрали донатов и пожертвований приюту на <span class="rev-high">380 тысяч!!!</span> Минимальный донат 1 000₽. Рилс и пара сторис — и всё получилось!»</div>
+      <div class="rev-author">Лина <span class="rev-inst">@lina.returntolife</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Невероятная по объёму и качеству работа. <span class="rev-high">Искренне восхищаюсь!</span>»</div>
+      <div class="rev-author">Арина ukushu Косицына</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Я в восторге — у меня уже <span class="rev-high">3 готовых сценария</span> и план на съёмку за час мозгового штурма❤️ Самая приятная работа по сценариям за всю жизнь)))»</div>
+      <div class="rev-author">Марина Резник</div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>19 · отзывы 2/3</span></div>
+</section>
+
+<!-- 20 · ОТЗЫВЫ 3/3 — 11 шт -->
+<section>
+  <div class="chrome-top"><span>ОТЗЫВЫ</span><span>20 / 24</span></div>
+  <span class="eyebrow">Что говорят клиенты</span>
+  <h2>Отзывы ③</h2>
+  <div class="rev-grid-3">
+    <div class="rev-card">
+      <div class="rev-quote">«Прямо на глазах ты переделывала сценарий. <span class="rev-high">Море пользы.</span> Очень много нюансов, на которые раньше даже внимания не обращала. Огромное спасибо!!!»</div>
+      <div class="rev-author">Ирина Яшина</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Даже если я несколько раз какие-то вещи не вижу, ты всё равно подсветишь их и покажешь как сделать лучше. Такой <span class="rev-high">рост в качестве контента</span> был бы невозможен без твоей обратной связи ❤️»</div>
+      <div class="rev-author">Надежда Дорофеева</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«В конце курса у меня залетел ролик на <span class="rev-high">100 тысяч</span> и за день пришло около <span class="rev-high">200 подписчиков</span>. Рада, что с тобой поработала!»</div>
+      <div class="rev-author">Nastya</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Чета люди <span class="rev-high">подписываются и подписываются</span>. А я ниче не делаю. Че им надо?»</div>
+      <div class="rev-author">Лиза Огненная <span class="rev-inst">@ognennayaliza</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«<span class="rev-high">235 пересылок</span> 🤣 я в шоке )»</div>
+      <div class="rev-author">Наталья GolfArt Проскурова</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«У меня кстати стукнуло <span class="rev-high">9 000!!!!</span> Ураааааа!!!!»</div>
+      <div class="rev-author">Лиза Огненная <span class="rev-inst">@ognennayaliza</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Вчера выложила рилс, сегодня на нём <span class="rev-high">миллион</span>🤣 Что-то я не тем занимаюсь походу🫠»</div>
+      <div class="rev-author">Anna</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Мне уже сегодня <span class="rev-high">журналисты звонили</span>🤣 спрашивали подробности, где снимала»</div>
+      <div class="rev-author">Anna</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Это <span class="rev-high">первый рубеж</span>, который я пробила, и первый раз <span class="rev-high">с лёгкостью</span>»</div>
+      <div class="rev-author">Александра Петроченко <span class="rev-inst">@petrochenko_alexandra</span></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Плоды второго месяца — <span class="rev-high">люди хотят со мной работать.</span> Я готова к запуску MVP продукта»</div>
+      <div class="rev-author">Svetlana</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-quote">«Делать ролики — <span class="rev-high">это навык.</span> И это ок идти в своём темпе. <span class="rev-high">Стало легче и веселее</span> делать контент!»</div>
+      <div class="rev-author">Ellina Guzhva</div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>20 · отзывы 3/3</span></div>
+</section>
+
+<!-- 21 · ЧТО ВХОДИТ -->
+<section>
+  <div class="chrome-top"><span>СОСТАВ</span><span>21 / 24</span></div>
+  <span class="eyebrow">Состав</span>
+  <h2>10 сценариев в месяц</h2>
+  <div class="block-list mt-05 max-w-680">
+    <div class="block-item"><div class="bi-num">01</div><div class="bi-text">Поиск вирусных тем на 5 языках</div></div>
+    <div class="block-item"><div class="bi-num">02</div><div class="bi-text">3 захода на каждый сценарий — три разных крючка</div></div>
+    <div class="block-item"><div class="bi-num">03</div><div class="bi-text">Монтаж: обложка, музыка, субтитры</div></div>
+    <div class="block-item"><div class="bi-num">04</div><div class="bi-text">Trial Reels + аналитика</div></div>
+    <div class="block-item"><div class="bi-num">05</div><div class="bi-text">Публикация на все площадки</div></div>
+  </div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>21 · состав</span></div>
+</section>
+
+<!-- 22 · ЦЕНА -->
+<section class="price-slide">
+  <div class="chrome-top"><span>ИНВЕСТИЦИЯ</span><span>22 / 24</span></div>
+  <span class="eyebrow">Стоимость в месяц</span>
+  <div class="price-num">80 000 ₽</div>
+  <div class="price-desc">10 сценариев · 3 крючка · монтаж · аналитика · все площадки</div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>22 · цена</span></div>
+</section>
+
+<!-- 23 · ОПЦИЯ -->
+<section>
+  <div class="chrome-top"><span>ОПЦИЯ</span><span>23 / 24</span></div>
+  <span class="eyebrow">Дополнительно</span>
+  <h2>Проф-съёмка</h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:var(--c-soft);font-size:0.9em;margin-top:0.3em;max-width:640px;">Для максимального качества — съёмка с профессиональным оператором. Доступна как дополнительная опция.</p>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>23 · опция</span></div>
+</section>
+
+<!-- 24 · FINAL -->
+<section class="final-slide">
+  <div class="chrome-top"><span>COMMERCIAL PROPOSAL</span><span>рилсуля · июнь 2026</span></div>
+  <span class="eyebrow">Портфолио и контакт</span>
+  <h1>Больше кейсов —<br>в Telegram</h1>
+  <p class="fin-tag">Отзывы, цифры, до/после, разборы роликов, результаты студентов.</p>
+  <a class="tg-link" href="https://t.me/reelsuly" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.5 3.5L2.5 9.8L10.3 13.6M21.5 3.5L13.7 20.2L10.3 13.6M21.5 3.5L10.3 13.6M10.3 13.6V20.2L13.7 17.4M10.3 13.6L13.7 17.4"/></svg>
+    @reelsuly
+  </a>
+  <div style="margin-top:1.2em;font-family:var(--font-serif);font-style:italic;font-size:0.9em;color:var(--c-soft);">Уля · рилсуля · июнь 2026</div>
+  <div class="chrome-bot"><span>Reels-машина · рилсуля</span><span>24 · контакт</span></div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'fade',
+    controls: true, progress: true, center: true,
+    width: 1280, height: 720, margin: 0
+});
+</script>
+</body>
+</html>
