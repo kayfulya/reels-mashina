@@ -39,9 +39,10 @@ html, body {
     color: var(--c-ink);
 }
 .reveal section {
-    text-align: center; height: 100%; width: 100%;
+    text-align: left; height: 100%; width: 100%;
     padding: 64px 88px; box-sizing: border-box; position: relative; overflow: hidden;
     background: transparent;
+    display: flex !important; flex-direction: column; justify-content: center;
 }
 /* Левый край для контентных блоков (чтобы не центрировались) */
 .reveal section .block-list,
@@ -130,7 +131,7 @@ html, body {
 /* FLOW */
 .flow-row { display: flex; align-items: center; gap: 0; margin-top: 0.4em; }
 .flow-step {
-    flex: 1; text-align: center; padding: 20px 10px;
+    flex: 1; text-align: left; padding: 20px 10px;
 }
 .flow-step .fs-num {
     font-family: var(--font-serif); font-style: italic; font-size: 3em;
@@ -150,7 +151,7 @@ html, body {
 /* METHOD SCHEME */
 .method-scheme { display: flex; align-items: stretch; gap: 0; margin-top: 0.35em; }
 .method-step {
-    flex: 1; text-align: center; padding: 18px 12px;
+    flex: 1; text-align: left; padding: 18px 12px;
     border: 1px solid rgba(0,0,0,0.06); border-radius: 12px;
     margin: 0 4px;
 }
